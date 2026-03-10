@@ -2,6 +2,7 @@
   DEFAULT_PROFESSION_TIER_ID,
   PROFESSIONS,
   PROFESSION_TIERS,
+  PROFESSION_TIER_ORDER,
   resolveProfessionTierId,
 } from "./constants.js";
 import {
@@ -26,12 +27,14 @@ function sendCurrentTierStatus(player) {
 
   if (!professionId) {
     player.sendMessage("§eVocê está sem profissão no momento.");
+    player.sendMessage("§7Tier só existe quando uma profissão está definida.");
     return;
   }
 
   player.sendMessage(
     `§aProfissão atual: ${professionDisplayName(professionId)} | Tier: ${tierDisplayName(tierId)}`
   );
+  player.sendMessage("§7Progressão de tier atual: manual via script event/comando admin.");
 }
 
 function handleSetTier(player, rawTier) {
@@ -58,7 +61,9 @@ function handleSetTier(player, rawTier) {
     return true;
   }
 
-  player.sendMessage(`§aTier definido: ${tierDisplayName(tierId)}`);
+  player.sendMessage(
+    `§aTier definido manualmente: ${tierDisplayName(tierId)} (${professionDisplayName(professionId)})`
+  );
   return true;
 }
 
@@ -70,6 +75,7 @@ function handleAdvanceTier(player) {
     return true;
   }
 
+  const previousTierId = getPlayerProfessionTier(player) ?? DEFAULT_PROFESSION_TIER_ID;
   const nextTierId = advancePlayerProfessionTier(player);
 
   if (!nextTierId) {
@@ -77,7 +83,16 @@ function handleAdvanceTier(player) {
     return true;
   }
 
-  player.sendMessage(`§aTier atualizado para: ${tierDisplayName(nextTierId)}`);
+  const maxTierId = PROFESSION_TIER_ORDER[PROFESSION_TIER_ORDER.length - 1] ?? "mestre";
+
+  if (previousTierId === nextTierId && nextTierId === maxTierId) {
+    player.sendMessage(`§eTier máximo já alcançado: ${tierDisplayName(nextTierId)}`);
+    return true;
+  }
+
+  player.sendMessage(
+    `§aTier avançado manualmente: ${tierDisplayName(previousTierId)} -> ${tierDisplayName(nextTierId)}`
+  );
   return true;
 }
 

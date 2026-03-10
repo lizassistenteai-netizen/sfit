@@ -26,6 +26,7 @@ export const PROFESSION_TIERS = Object.freeze({
 });
 
 export const DEFAULT_PROFESSION_TIER_ID = PROFESSION_TIERS.aprendiz.id;
+export const PROFESSION_TIER_ORDER = Object.freeze(["aprendiz", "profissional", "mestre"]);
 
 export const PROFESSIONS = Object.freeze({
   cacador: Object.freeze({
@@ -155,4 +156,5 @@ export function kingdomNpcDisplayName(kingdomId) {
 }
 
 export { NPC_TAG_PREFIXES, TAG_PREFIXES };
+
 

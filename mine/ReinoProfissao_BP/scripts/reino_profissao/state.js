@@ -3,6 +3,7 @@
   KINGDOMS,
   PROFESSIONS,
   PROFESSION_TIERS,
+  PROFESSION_TIER_ORDER,
   TAG_PREFIXES,
   kingdomTagFor,
   professionTagFor,
@@ -143,7 +144,7 @@ export function advancePlayerProfessionTier(player) {
   }
 
   const currentTierId = getPlayerProfessionTier(player) ?? DEFAULT_PROFESSION_TIER_ID;
-  const order = ["aprendiz", "profissional", "mestre"];
+  const order = PROFESSION_TIER_ORDER;
   const currentIndex = order.indexOf(currentTierId);
   const nextTierId = order[Math.min(currentIndex + 1, order.length - 1)] ?? DEFAULT_PROFESSION_TIER_ID;
 
@@ -198,3 +199,4 @@ export function getPlayerSelectionSnapshot(player) {
     professionTier: tierId ? PROFESSION_TIERS[tierId] : undefined,
   };
 }
+
